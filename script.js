@@ -5,8 +5,10 @@
 
 (function () {
   'use strict';
+  // Fallback SVG Data URI in case an external image fails to load
+  const FALLBACK_IMAGE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFF0E6'/%3E%3Ccircle cx='50' cy='45' r='25' fill='%23FF6B00'/%3E%3Ccircle cx='50' cy='45' r='20' fill='%23FF8C00'/%3E%3Ctext x='50' y='82' font-family='sans-serif' font-size='9' font-weight='bold' fill='%23FF5500' text-anchor='middle'%3EOrange Twist%3C/text%3E%3C/svg%3E";
 
-    // Category Icon Map for Section Headers & Chips
+  // Category Icon Map for Section Headers & Chips
   const CATEGORY_ICONS = {
     'All': '🍽️',
     'Fresh Juice': '🥤',
@@ -40,7 +42,7 @@
     "Sandwich": "https://pixabay.com/get/gbc8ff92b9450db997c449cfee48e6bd7096fd6e64638b16dfb5a2e26d96a48ddd84f2f380ac02d8df26aed2731192bbecf4892f1826c8bcd0d574bf60d92c5ea_640.jpg",
     "Omelettes": "https://pixabay.com/get/gdc6ce6c62afd43cc04a3fb93ab68b760de0ec09026952565f13c86f3af456316fec7fe06d55e815d1d31b39c99489af7fb20e62f1a5c6f24a0d2aa57951fa82d_640.jpg",
     "Maggi": "https://pixabay.com/get/g8e7df6483818d71bfebe715c31590f4d0519b662798ae850e25cbcf9ef1f4d3afc73946a9960d9bf28af201454d849f6a5fb5e199c22de974aa763ed457a3255_640.jpg"
-};
+  };
 
   /**
    * COMPLETE RESTAURANT MENU DATASET WITH PRE-SELECTED PEXELS IMAGES
@@ -374,9 +376,6 @@
           <span class="category-header-icon">${icon}</span>
           <span>${cat}</span>
         </div>
-        <div class="category-banner">
-          <img src="${CATEGORY_BANNERS[cat] || 'https://cdn.pixabay.com/photo/2017/02/15/10/39/salad-2068220_1280.jpg'}" alt="${cat}" class="banner-img">
-        </div>
       `;
 
       let dishesHTML = '<div class="dishes-list">';
@@ -386,6 +385,18 @@
 
         dishesHTML += `
           <div class="dish-card" id="dish-${dish.id}">
+            <div class="dish-img-wrapper">
+              <img
+                src="${dish.img}"
+                alt="${dish.name}"
+                class="dish-img"
+                loading="lazy"
+                decoding="async"
+                width="74"
+                height="74"
+                onerror="this.onerror=null; this.src=FALLBACK_IMAGE;"
+              >
+            </div>
             <div class="dish-info">
               <h3 class="dish-name">${escapeHTML(dish.name)}</h3>
               <p class="dish-desc">${escapeHTML(dish.desc)}</p>
